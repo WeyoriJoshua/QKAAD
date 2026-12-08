@@ -12,3 +12,5 @@
 Page/figure numbers for the response letter must be added only after the revised manuscript is typeset.
 
 **Status note (2026-12-08):** The frozen release passes its complete artifact/provenance verification and the author reports a successful additional 15-configuration clean-environment Phase 4 replay. The replay's uploaded provenance hash does not match the frozen release script hash. Do not claim exact release-level numerical replication until the discrepancy is resolved and canonical tables are compared. Reviewer concern coverage is an evidence map, not proof of quantum detection superiority or guaranteed reviewer acceptance.
+
+For the measured disagreement between the author-uploaded full Phase 4 replay and the canonical corrected release (including differing script hashes, cohort sizes, classifier accuracy and attack success), see [Phase 4 version reconciliation](PHASE4_VERSION_RECONCILIATION_2026-12-08.md). Use canonical release outputs for manuscript tables until the exact-source full replay is confirmed.
