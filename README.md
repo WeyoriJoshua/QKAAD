@@ -35,3 +35,7 @@ Standard algorithms and library implementations are credited to their respective
 
 ## Reproducibility
 Generated CSV/JSON outputs include the experiment settings and package versions. No performance results are manually hard-coded into the reference implementation. Keep machine-specific artifacts and data with personal information out of public repositories.
+
+## Reviewer 2 reproducibility release (December 2026)
+
+The [Reviewer 2 release plan](docs/REVIEWER2_RELEASE_PLAN.md) and [local upload commands](docs/RELEASE_COMMANDS.md) document the validated 120-run experiment, the expanded kernel sensitivity analysis, and the **corrected** independent-calibration/paired-attack analysis. A full, audited publication-ready package is being staged for this branch. Until its frozen archives and executable sources are committed, this branch is **not** the final research data release. The prior uncorrected Phase 4 detector outputs must not be used in journal tables.
