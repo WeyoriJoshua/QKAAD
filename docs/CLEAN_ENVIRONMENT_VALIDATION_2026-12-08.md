@@ -6,7 +6,9 @@
 
 **Detailed A/B numerical comparison:** [Phase 4 version reconciliation](PHASE4_VERSION_RECONCILIATION_2026-12-08.md).
 
-**Outstanding reconciliation:** The provenance JSON uploaded from the full Phase 4 replay reports analysis-script SHA-256 `c68d0fcda37f3a4d2648cb3746d31037f3ee38cd3a8577563ba91bb29166aaff`, whereas the frozen GitHub Phase 4 release and checked-out script record `dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e`. This means the uploaded full-replay outputs **must not yet be described as an exact numerical reproduction of the frozen Phase 4 release**. The original frozen archive and its hashes remain unchanged.
+**Canonical replay result (subsequent author-supplied terminal transcript): PASS.** The exact frozen-release script was checked against its SHA-256, run over all 15 Phase 4 configurations in a fresh environment, and compared with four canonical CSVs by row keys and numeric tolerance (`rel_tol=1e-9`, `abs_tol=1e-10`): 12 attack-summary rows (maximum difference 0), 288 detector-summary rows (1.110e-16), 45 classification rows (1.110e-16), and 1,440 detector metric rows (8.327e-17). **All four comparisons passed (1,785 rows).** This establishes numerical reproduction of the frozen release under these checks, not third-party replication or full retraining.
+
+**Historical noncanonical uploaded replay:** The provenance JSON uploaded from the full Phase 4 replay reports analysis-script SHA-256 `c68d0fcda37f3a4d2648cb3746d31037f3ee38cd3a8577563ba91bb29166aaff`, whereas the frozen GitHub Phase 4 release and checked-out script record `dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e`. Those earlier uploaded outputs are **not** an exact numerical reproduction of the frozen Phase 4 release. The subsequent canonical exact-source replay **does** reproduce the frozen tables. The original frozen archive and its hashes remain unchanged.
 
 ## Test procedure
 
@@ -39,7 +41,8 @@
 | Full replay output | 5,400 case rows; 1,440 detector rows |
 | Full replay summary location | `%TEMP%\qkaad_clean_phase4_full\phase4_five_seed_attack_summary.csv` |
 | Current revision branch and release audit | `04cbb66`; `scripts/verify_release.py` PASS on all checks |
-| Uploaded full-replay / frozen-release numerical equivalence | **Not established; analysis-script SHA differs** |
+| Earlier uploaded noncanonical replay vs frozen release | **Not equivalent; analysis-script SHA differs** |
+| Subsequent canonical exact-source full replay vs frozen release | **PASS: all four keyed CSV comparisons, 1,785 rows, maximum absolute difference 1.110e-16** |
 
 ## Environment observed during the original fresh-environment test
 
@@ -50,8 +53,8 @@ The requirements file constrains some packages with ranges rather than pinning e
 
 ## Remaining acceptance checks
 
-- Reconcile the SHA-256 identity of the **full-replay** analysis script with the frozen release; if necessary rerun the exact frozen script into a new output directory.
-- Compare the full-replay summary and detector metrics numerically against `results/phase4_corrected/` with explicitly defined tolerances, aggregation keys and missing-value handling.
+- Canonical exact-source full replay and keyed numerical comparisons: **COMPLETE / PASS**. Preserve the author-supplied console log and comparison outputs as supporting records.
+- The producing script for the earlier noncanonical uploaded replay remains unidentified; do not use those outputs for publication.
 - Regenerate the publication figures and tables from the canonical released evidence.
 - Optional: reproduce the full 120-model training grid, and obtain off-machine third-party replication.
 - Choose a software license, create an immutable release/tag, and optionally link a DOI after final acceptance checks.
