@@ -4,6 +4,8 @@
 
 **PASS — local Windows fresh virtual environment: Phase 3 full replay, corrected Phase 4 smoke test, and an additional full Phase 4 execution covering 15 configurations.** All statements below are based on author-supplied PowerShell transcripts and released audit metadata. This is **not** independent off-machine replication or full retraining of the 120 Phase 2 VQCs.
 
+**Detailed A/B numerical comparison:** [Phase 4 version reconciliation](PHASE4_VERSION_RECONCILIATION_2026-12-08.md).
+
 **Outstanding reconciliation:** The provenance JSON uploaded from the full Phase 4 replay reports analysis-script SHA-256 `c68d0fcda37f3a4d2648cb3746d31037f3ee38cd3a8577563ba91bb29166aaff`, whereas the frozen GitHub Phase 4 release and checked-out script record `dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e`. This means the uploaded full-replay outputs **must not yet be described as an exact numerical reproduction of the frozen Phase 4 release**. The original frozen archive and its hashes remain unchanged.
 
 ## Test procedure
