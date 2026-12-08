@@ -2,7 +2,7 @@
 
 ## Scope and disposition
 
-This audit compares **(A) user-uploaded full-replay Phase 4 CSVs and provenance**, supplied in the manuscript review conversation, with **(B) the SHA-verified frozen GitHub revision release** at `results/phase4_corrected/`. The comparison is an audit of recorded artifacts; the uploaded CSVs were not committed to the repository. The authoritative publication candidate remains the frozen release **B**, pending a fresh replay using precisely its source and a keyed numerical comparison.
+This audit compares **(A) user-uploaded full-replay Phase 4 CSVs and provenance**, supplied in the manuscript review conversation, with **(B) the SHA-verified frozen GitHub revision release** at `results/phase4_corrected/`. The comparison is an audit of recorded artifacts; the uploaded CSVs were not committed to the repository. The authoritative publication candidate is the frozen release **B**. A subsequent exact-source fresh-environment replay has now reproduced its four tested CSV tables within numeric tolerance.
 
 **Conclusion: A and B are distinct experimental outputs, despite matching dataset/Phase 2/Phase 3 archive hashes and identical nominal phase dimensions. They must not be pooled or described as exact reproductions.** The exact code difference responsible has not been proven; a binary-readout correction is a plausible explanation because B specifies the Qiskit default integer outcome modulo 2 and A's provenance lacks that declaration. A source diff of the script that generated A is required to attribute causality.
 
@@ -43,7 +43,7 @@ These differences are too large to treat as normal floating-point tolerance or s
 ## Implications and boundaries
 
 1. **Do not overwrite or alter B's frozen archives or source hashes.** The historical uploaded output A should be segregated as noncanonical until its producing script is identified.
-2. **Do not claim that the author's successful fresh-environment full run numerically reproduces B.** The transcript establishes 15 configurations executed, but its uploaded provenance identifies another source script.
+2. **Distinguish the two replays:** the earlier uploaded A run does not reproduce B, but the subsequent exact-source canonical full run **does reproduce B** under the tested keyed CSV comparisons.
 3. Preserve the corrected integer-modulo-two readout and the release's clean calibration / paired-attack protocol when preparing manuscript results.
 4. The corrected release B still does **not** show a quantum-over-classical anomaly detection advantage. Quantitatively, its quantum AUROC is slightly lower than RBF on the aggregate reported above.
 5. The study evaluates **classical randomized attacks on VQCs**, not quantum-generated adversarial attacks or a physical quantum computer.
@@ -82,12 +82,26 @@ if ($provenance.analysis_script_sha256.ToUpperInvariant() -ne $expected) {
 
 Next, compare the replayed and frozen result CSVs **by explicit join keys**, preserving undefined metrics as missing values: attack summary keys `qubits,depth,ansatz,epsilon`; detector rows `run_key,seed,checkpoint,epsilon,reference_n,kernel`; classification rows `run_key,seed,checkpoint`. Check row/key equivalence, missingness equivalence and numeric absolute differences, and document the comparison tolerance. Do not substitute a SHA-256 file hash equality requirement for numeric comparisons when serialization differences are possible.
 
+## Subsequent exact-source canonical reproduction (author-supplied transcript, 2026-12-08)
+
+The author verified the current Phase 4 script against the frozen source hash `dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e`, executed all 15 model–seed configurations using the canonical source, and ran a keyed comparison of newly generated CSVs against `results/phase4_corrected/`. The comparison script used `math.isclose` with `rel_tol=1e-9` and `abs_tol=1e-10` and accepted matched NaN values. Reported results:
+
+| CSV | Compared rows | Max numeric difference | Result |
+|---|---:|---:|---|
+| `phase4_five_seed_attack_summary.csv` | 12 | `0.000e+00` | PASS |
+| `phase4_five_seed_detector_summary.csv` | 288 | `1.110e-16` | PASS |
+| `phase4_independent_checkpoint_classification.csv` | 45 | `1.110e-16` | PASS |
+| `phase4_detector_metrics_all.csv` | 1,440 | `8.327e-17` | PASS |
+
+**Total compared: 1,785 rows; all four tests passed.** This resolves the **canonical-release numerical reproduction** acceptance criterion. It does not identify the source-code change that generated historical A; A remains noncanonical. This is author-reported local reproducibility, not independent off-machine reproduction or proof of quantum advantage.
+
 ## Acceptance status
 
 - Frozen artifact integrity: **PASS**
-- Author's fresh-environment complete Phase 4 execution: **PASS for execution**
-- Equivalence of uploaded full replay to frozen published results: **FAIL / not demonstrated**
-- Root cause of A/B discrepancy: **unconfirmed without archived A script or a canonical rerun**
-- Canonical exact-script fresh-environment replay and keyed comparison: **PENDING**
+- Fresh-environment full canonical Phase 4 execution: **PASS**
+- Canonical exact-script replay vs published B results (four keyed CSVs): **PASS — 1,785 rows**
+- Earlier uploaded A vs B: **not equivalent; retain as historical noncanonical evidence**
+- Root cause of A/B discrepancy: **unconfirmed without archived A source**
+- Independent off-machine reproduction / immutable release DOI: **not completed**
 
-This report should be updated when the canonical replay and keyed comparison are completed.
+Do not alter the frozen research archives or conflate historical A with the newly verified canonical replay.
