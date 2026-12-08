@@ -1,0 +1,9 @@
+{
+  "completed_valid_runs": 120,
+  "required": 120,
+  "completed_five_seed_architectures": 24,
+  "matched_detection_epsilon": 0.05,
+  "note": "Five-seed cells reflect independent seed-level means and sample SD, not independent attack events.",
+  "incomplete_cells_for_exploration_only": true,
+  "remaining_selection_dependency": "Model checkpoint uses entire clean validation set, which also contains threshold-calibration half. State this limitation."
+}

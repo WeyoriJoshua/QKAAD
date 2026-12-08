@@ -1,0 +1,43 @@
+name: Verify released research artifacts
+
+on:
+  push:
+    branches: [reviewer2-reproducibility-2026-12, main]
+  pull_request:
+    paths:
+      - 'artifacts/**'
+      - 'experiments/**'
+      - 'results/**'
+      - 'scripts/verify_release.py'
+      - 'docs/PROVENANCE.json'
+      - '.github/workflows/reproducibility-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-artifacts:
+    name: Archive integrity and provenance (Python 3.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public research repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check source Python syntax without executing training
+        run: |
+          python -m py_compile \
+            scripts/verify_release.py \
+            experiments/phase2/reviewer2_new_experiments.py \
+            experiments/phase2/audit_r2_grid.py \
+            experiments/phase2/summarize_r2_grid.py \
+            experiments/phase3_kernel_attack_reanalysis_fixed.py \
+            experiments/phase4_independent_calibration_paired_attacks_corrected.py
+      - name: Verify archived results and source hashes
+        run: python scripts/verify_release.py
+
+# This CI validates integrity/provenance of frozen evidence, not a rerun of quantum training.

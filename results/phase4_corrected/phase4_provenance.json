@@ -1,0 +1,58 @@
+{
+  "original_results_archive_sha256": "fff82cd620815cbfb107e70796ea9110e19312997d5c921590ff5d684f0e4d2a",
+  "phase3_zip_sha256": "bcb48ff07559bb30e244bbeb8877acdd876ecb7de04d7e9d7ce789544b573517",
+  "dataset_sha256": "0a924b352d985cd26e8e644e5b11d0a6ad81821910d96b58e461d0cc172fd299",
+  "seeds": [
+    123,
+    321,
+    456,
+    789,
+    2026
+  ],
+  "cells": [
+    [
+      4,
+      1,
+      "EfficientSU2"
+    ],
+    [
+      4,
+      3,
+      "EfficientSU2"
+    ],
+    [
+      4,
+      3,
+      "RealAmplitudes"
+    ]
+  ],
+  "epsilons": [
+    0.01,
+    0.03,
+    0.05,
+    0.1
+  ],
+  "references": [
+    20,
+    50,
+    100,
+    200
+  ],
+  "max_common_cases": 30,
+  "queries_per_case": 12,
+  "inference": "deterministic exact Qiskit Statevector, not original 1024-shot SamplerQNN",
+  "checkpoint_selection": "validation tuning half ONLY; calibration half excluded",
+  "checkpoint_definitions": "best training objective within 40 and within max 200 observed calls",
+  "attack_definition": "random fixed candidate directions shared across checkpoints; L_inf in PCA feature units",
+  "eligible_population": "intersection of clean-correct cases under all three evaluated checkpoints",
+  "threshold": "95th percentile of clean validation CALIBRATION scores; separately for each detector",
+  "fidelity_parameters": "expanded Phase 3 clean-tuning alignment parameters",
+  "no_vqc_retraining": true,
+  "phase4_protocol_revision": "v2_qiskit_vqc_default_integer_modulo_two_readout",
+  "classifier_readout": "Qiskit VQC default integer outcome % 2, not Hamming-weight parity",
+  "archived_shot_accuracy_tolerance": 0.125,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy_version": "2.4.6",
+  "sklearn_version": "1.9.1",
+  "analysis_script_sha256": "dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e"
+}

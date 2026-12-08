@@ -1,37 +1,40 @@
-# QKAAD: Quantum Kernel-Based Adversarial Anomaly Detection
+# QKAAD — reproducibility companion for Reviewer 2 revision
 
-Research code accompanying manuscript **7559033**, *Diagnosis Using Variational Quantum Classifiers and Quantum Kernel-Based Adversarial Anomaly Detection* (Quantum Engineering, major revision).
+**Study:** *Diagnosis Using Variational Quantum Classifiers and Quantum Kernel-Based Adversarial Anomaly Detection* (manuscript 7559033).
+**Repository:** [WeyoriJoshua/QKAAD](https://github.com/WeyoriJoshua/QKAAD).
+**Status:** Audited research artifacts; not an assertion of quantum advantage or clinical readiness.
 
-## Status
-This directory is a **code release in progress**, not evidence of clinical readiness or quantum advantage. The recorded experiments do **not** establish consistent superiority of quantum fidelity kernels over matched classical RBF kernels. Raw experimental notebooks, trained model objects, and large result archives are maintained separately until they have been audited and prepared for release.
+This release separates three experimental phases rather than treating them as one interchangeable protocol:
 
-## Included
-- `qkaad_reference.py`: dependency-light, reproducible matched detector protocol, train-only preprocessing, validation-only thresholds, and optional Qiskit fidelity kernel.
-- `requirements.txt`: core dependencies and optional quantum packages.
-- `README.md`: setup, experimental caveats, and manuscript context.
+| Phase | Scope | Inference and selection | Research artifacts |
+|---|---|---|---|
+| **2 — architecture/optimizer grid** | 4 qubit counts (2,4,6,8) × 3 ansatz repetitions × 2 ansätze × 5 seeds = **120** configurations | Qiskit VQC; nominal COBYLA 200-call cap, with early termination possible; original 1,024-shot inference | `artifacts/phase2_complete_120.zip`, `results/phase2/`, `experiments/phase2/` |
+| **3 — kernel sensitivity** | All **120** trained configurations; 20 seed–qubit tuning groups | Frozen Phase 2 models and attacks; expanded quantum scale and RBF gamma search, original checkpoint selection retained | `artifacts/phase3_verified.zip`, `results/phase3/`, `experiments/phase3_kernel_attack_reanalysis_fixed.py` |
+| **4 — independently calibrated paired attacks** | **15** selected four-qubit model–seed configurations | Separate validation-tuning / calibration halves, common clean-correct 30-case cohort, 12 candidate attack queries, deterministic Qiskit statevectors and corrected VQC integer-mod-2 readout | `artifacts/phase4_corrected.zip`, `results/phase4_corrected/`, `experiments/phase4_independent_calibration_paired_attacks_corrected.py` |
 
-## Run
-```bash
-python -m pip install -r requirements.txt
-python qkaad_reference.py --output results --quantum
+## Reproduce and audit
+
+1. Python **3.11** recommended; see `requirements-revision.txt` (recorded reference stack).
+2. Read [reproduction instructions](docs/REPRODUCE.md) and [protocol details](docs/PROTOCOL.md).
+3. Run **`python scripts/verify_release.py`** to check source ZIP hashes, phase counts, provenance chain and required scripts.
+4. Regenerate Phase 3/4 result CSVs using the provided frozen archives and scripts. Re-running 120 VQC trainings is **not required** to validate the published post-processing.
+5. See [the Reviewer 2 evidence matrix](docs/REVIEWER2_MATRIX.md) and [limitations](docs/LIMITATIONS.md).
+
+### Minimal verification
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-revision.txt
+python scripts/verify_release.py
 ```
-For a classical-only smoke test, omit `--quantum`. Qiskit Machine Learning and Qiskit Algorithms are needed for the quantum option.
 
-The dataset is loaded from `sklearn.datasets.load_breast_cancer` (569 observations; 30 feature columns). We retain ten **mean** diagnostic features, with benign=0 and malignant=1. We use a stratified 60/20/20 split, train-fitted MinMax scaling, and train-fitted PCA to four components. Both detectors use the same training reference examples, held-out clean validation for a 95th-percentile threshold, and the same clean test set.
+### Scientific interpretation
 
-The classical RBF bandwidth is `gamma=0.25`; the quantum kernel is `FidelityQuantumKernel` with four-qubit `ZZFeatureMap(reps=1)`. Both compute `1-mean(kernel(query, reference))`. No test examples are used to select parameters or calibrate thresholds.
+The 120-run study supports architecture and training-budget sensitivity, notably strong performance from shallow EfficientSU2. Paired Phase 4 data show reduced success for the **tested fixed-budget randomized PCA-coordinate attacks** after optimizing EfficientSU2. **Quantum fidelity detection did not consistently outperform the matched classical RBF detector.** These are simulator-based, public WDBC diagnostic-data experiments; **not quantum-generated attacks, medical deployment, or hardware quantum advantage**.
 
-## Interpretation and limitations
-- The script reports **clean false-positive behavior only**, not adversarial precision/recall or attack-detection superiority.
-- Full classifier-directed attacks, eight-variant ablations, repeated-seed VQC training, finite-shot inference checks and scaling experiments are documented in the research notebook; their original exported results must be audited prior to public release.
-- Scores obtained with Qiskit simulators are **not measurements on quantum hardware**. Kernel evaluation may be far more computationally expensive than a classical RBF kernel on small tabular data.
-- PCA-coordinate perturbations are not validated as physiologically realistic medical measurements. The work does not provide clinical validation.
+### Dataset provenance and licensing
 
-## Dataset
-Wolberg, Street & Mangasarian, *Breast Cancer Wisconsin (Diagnostic)*, UCI Machine Learning Repository. DOI: [10.24432/C5DW2B](https://doi.org/10.24432/C5DW2B).
+WDBC, UCI Machine Learning Repository, DOI: [10.24432/C5DW2B](https://doi.org/10.24432/C5DW2B). The workflow also uses `sklearn.datasets.load_breast_cancer`. The experimental input retains ten mean descriptors and maps benign=0, malignant=1. Original source-data SHA-256: `0a924b352d985cd26e8e644e5b11d0a6ad81821910d96b58e461d0cc172fd299`. Refer to `docs/PROVENANCE.md` for a complete artifact integrity chain.
 
-## Attribution
-Standard algorithms and library implementations are credited to their respective original authors. Historical notebook material that predates this study is not claimed as original algorithmic invention.
-
-## Reproducibility
-Generated CSV/JSON outputs include the experiment settings and package versions. No performance results are manually hard-coded into the reference implementation. Keep machine-specific artifacts and data with personal information out of public repositories.
+**Release boundaries:** this directory intentionally excludes the known-invalid **uncorrected Phase 4** results from scientific output. Original Phase 2 and Phase 3 data are not modified. Documentation is not a substitute for an independently successful fresh-environment reproduction test. A code license must be chosen by the rights holders before a software reuse license can be claimed.

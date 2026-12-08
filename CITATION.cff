@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and this versioned software release when reusing the QKAAD research artifacts."
+title: "QKAAD: Reproducibility Artifacts for Variational Quantum Classifiers and Quantum-Kernel Adversarial Anomaly Detection"
+authors:
+  - family-names: "Weyori"
+    given-names: "Joshua A."
+repository-code: "https://github.com/WeyoriJoshua/QKAAD"
+date-released: "2026-12-08"
+type: software
