@@ -1,0 +1,30 @@
+{
+  "required": 120,
+  "valid": 120,
+  "needs_execution": 0,
+  "by_status": {
+    "valid": 120
+  },
+  "source_expected_sha256": "0a924b352d985cd26e8e644e5b11d0a6ad81821910d96b58e461d0cc172fd299",
+  "min_objective_budget_cap": 200,
+  "quarantine_enabled": false,
+  "quarantine_location": null,
+  "per_qubit": {
+    "2": {
+      "valid": 30,
+      "remaining": 0
+    },
+    "4": {
+      "valid": 30,
+      "remaining": 0
+    },
+    "6": {
+      "valid": 30,
+      "remaining": 0
+    },
+    "8": {
+      "valid": 30,
+      "remaining": 0
+    }
+  }
+}

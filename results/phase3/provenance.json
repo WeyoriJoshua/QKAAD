@@ -1,0 +1,68 @@
+{
+  "data_sha256": "0a924b352d985cd26e8e644e5b11d0a6ad81821910d96b58e461d0cc172fd299",
+  "input_archive_sha256": "fff82cd620815cbfb107e70796ea9110e19312997d5c921590ff5d684f0e4d2a",
+  "runs": 120,
+  "unique_kernel_tuning_groups": 20,
+  "retained_attack_provenance": "Archived attacks and classifier-selected weights unchanged; detector kernels and thresholds recomputed only",
+  "original_metrics_reproduced_max_abs_delta": 1.7763568394002505e-15,
+  "fidelity_map": "Exact Qiskit ZZFeatureMap(reps=1, full) parity-controlled phase representation, verified against archived Qiskit alignments",
+  "new_scale_grid": [
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2,
+    0.225,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "new_gamma_grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+  ],
+  "calibration": "95th percentile on clean validation calibration half; reused from original protocol",
+  "known_limitation": "VQC checkpoint originally selected using full validation including calibration half; this posthoc kernel reanalysis does not resolve that dependency",
+  "methodology": "Observed successful attacks are a subset of existing successful adversarial perturbations, not fresh attacks; no quantum attack algorithm is used",
+  "seeds": [
+    123,
+    321,
+    456,
+    789,
+    2026
+  ],
+  "qubits": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "depths": [
+    1,
+    2,
+    3
+  ],
+  "ansatze": [
+    "RealAmplitudes",
+    "EfficientSU2"
+  ]
+}

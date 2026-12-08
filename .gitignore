@@ -1,7 +1,21 @@
-results/
+# Generated/runtime-only
+.venv/
+venv/
 __pycache__/
-.ipynb_checkpoints/
 *.pyc
-*.zip
+.ipynb_checkpoints/
+.pytest_cache/
+*.tmp
+*.log
 .env
+.env.*
 *.key
+*.pem
+*.token
+*.secret
+# User-generated runs
+reviewer2_results/
+reviewer2_phase3/
+reviewer2_phase4/
+reviewer2_phase4_corrected/
+# Frozen, research-vetted archives in artifacts/ are intentionally tracked.
