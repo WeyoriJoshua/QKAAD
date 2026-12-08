@@ -2,21 +2,24 @@
 
 ## Status
 
-**PASS — local Windows fresh virtual environment, complete Phase 3 replay, and corrected Phase 4 smoke test.** This record is based on the author-supplied PowerShell transcript. It is not a cross-machine independent replication, nor a rerun of the 120 model-training jobs or all 15 Phase 4 configurations.
+**PASS — local Windows fresh virtual environment: Phase 3 full replay, corrected Phase 4 smoke test, and an additional full Phase 4 execution covering 15 configurations.** All statements below are based on author-supplied PowerShell transcripts and released audit metadata. This is **not** independent off-machine replication or full retraining of the 120 Phase 2 VQCs.
+
+**Outstanding reconciliation:** The provenance JSON uploaded from the full Phase 4 replay reports analysis-script SHA-256 `c68d0fcda37f3a4d2648cb3746d31037f3ee38cd3a8577563ba91bb29166aaff`, whereas the frozen GitHub Phase 4 release and checked-out script record `dd32f25fa10960066ba4ffa981ee19f73609d42541aaa2f5f4386002189d229e`. This means the uploaded full-replay outputs **must not yet be described as an exact numerical reproduction of the frozen Phase 4 release**. The original frozen archive and its hashes remain unchanged.
 
 ## Test procedure
 
-1. Created a new Python 3.11 virtual environment distinct from the original QKAAD environment.
-2. Installed `requirements-revision.txt` into the fresh environment.
-3. Ran `python scripts/verify_release.py` against the checked-out research branch.
-4. Ran `python experiments/phase3_kernel_attack_reanalysis_fixed.py --archive artifacts/phase2_complete_120.zip --output <fresh-output>`.
-5. Ran `python experiments/phase4_independent_calibration_paired_attacks_corrected.py --archive artifacts/phase2_complete_120.zip --phase3 artifacts/phase3_verified.zip --output <fresh-output> --smoke`.
+1. Created a fresh Python 3.11 virtual environment distinct from the original QKAAD environment and installed `requirements-revision.txt`.
+2. Executed `python scripts/verify_release.py` to validate the research archives and source provenance.
+3. Replayed Phase 3 using `experiments/phase3_kernel_attack_reanalysis_fixed.py` and the frozen Phase 2 source ZIP.
+4. Ran corrected Phase 4 preflight and smoke test with `experiments/phase4_independent_calibration_paired_attacks_corrected.py`, `--archive artifacts/phase2_complete_120.zip`, `--phase3 artifacts/phase3_verified.zip`, and `--smoke`.
+5. Subsequently ran the Phase 4 script without `--smoke` into a new clean-environment output directory. The user-supplied terminal output shows five seeds and three four-qubit circuit cells completed.
+6. Synchronized local revision branch to commit `04cbb66`, confirmed a clean working tree, and reran the integrity verifier successfully. The checked-out Phase 4 script SHA-256 matches the frozen release manifest. The script's exact version **at the time of the separate full replay** remains unproven because of the uploaded provenance mismatch.
 
-## Results (transcribed from execution log)
+## Results (from the author-supplied execution logs and GitHub integrity records)
 
 | Check | Observed result |
 |---|---|
-| Dependency installation | Completed without errors |
+| Dependency installation in fresh environment | Completed without errors |
 | Phase 2 completion-marker audit | 120 unique configurations; no duplicate completion markers |
 | Phase 3 replay | Completed all 20 seed × qubit tuning groups |
 | Phase 3 detector records | 7,680 |
@@ -29,22 +32,28 @@
 | Phase 4 smoke eligible clean-correct cases | 5 |
 | Phase 4 smoke selected independent checkpoint | 200 |
 | Phase 4 smoke outputs | 15 case rows; 6 detector rows |
+| Additional full Phase 4 execution | PASS: 5 seeds × 3 cells = 15 configurations |
+| Full replay common clean-correct cohort | 30 cases per reported configuration |
+| Full replay output | 5,400 case rows; 1,440 detector rows |
+| Full replay summary location | `%TEMP%\qkaad_clean_phase4_full\phase4_five_seed_attack_summary.csv` |
+| Current revision branch and release audit | `04cbb66`; `scripts/verify_release.py` PASS on all checks |
+| Uploaded full-replay / frozen-release numerical equivalence | **Not established; analysis-script SHA differs** |
 
-## Fresh environment package versions observed
+## Environment observed during the original fresh-environment test
 
-- Qiskit 2.6.1; Qiskit Machine Learning 0.9.1; Qiskit Algorithms 0.4.0; Qiskit Aer 0.18.2
+- Python 3.11; Qiskit 2.6.1; Qiskit Machine Learning 0.9.1; Qiskit Algorithms 0.4.0; Qiskit Aer 0.18.2
 - NumPy 2.4.6; SciPy 1.17.1; scikit-learn 1.9.1; pandas 3.0.6; Matplotlib 3.11.2
 
-The requirements file constrains some packages by version ranges rather than pinning every transitive dependency. Therefore this is *functional reproducibility* of the tested analysis under a newly resolved environment, not a bitwise-identical installation.
+The requirements file constrains some packages with ranges rather than pinning every transitive dependency. This demonstrates functional execution in a fresh Windows environment, not a bitwise-identical environment.
 
-## Remaining tests
+## Remaining acceptance checks
 
-- Full clean-environment Phase 4 replay across all 15 model–seed configurations and comparison of summary tables against frozen results
-- Scripted regeneration of publication figures and tables from released data
-- Complete independent 120-model retraining (optional and computationally costly)
-- Third-party/off-machine independent reproduction (stronger evidence)
-- Final license, merge, immutable tag and optional DOI
+- Reconcile the SHA-256 identity of the **full-replay** analysis script with the frozen release; if necessary rerun the exact frozen script into a new output directory.
+- Compare the full-replay summary and detector metrics numerically against `results/phase4_corrected/` with explicitly defined tolerances, aggregation keys and missing-value handling.
+- Regenerate the publication figures and tables from the canonical released evidence.
+- Optional: reproduce the full 120-model training grid, and obtain off-machine third-party replication.
+- Choose a software license, create an immutable release/tag, and optionally link a DOI after final acceptance checks.
 
 ## Scientific reporting caveat
 
-Phase 4 exact statevector inference and its independent checkpoint selection are a separately reported sensitivity analysis; they are not the same measurement protocol as Phase 2 finite-shot VQC inference. The known-invalid original Phase 4 Hamming-weight parity run remains excluded.
+Phase 4 deterministic exact statevector inference and independent checkpoint selection form a separate sensitivity analysis; they are not directly interchangeable with Phase 2 finite-shot VQC inference. The known-invalid original Phase 4 Hamming-weight parity run is excluded. These classical randomized PCA-coordinate perturbations are not evidence of quantum-generated attacks or a quantum detector advantage.
